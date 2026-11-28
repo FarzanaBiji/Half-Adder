@@ -1,0 +1,461 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half Adder Simulator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef2f7;
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: #1e293b;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #64748b;
+}
+
+.main-frame {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.section-title {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 25px;
+    font-size: 23px;
+}
+
+.io-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.box {
+    background: #f8fafc;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.box h3 {
+    color: #334155;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.input-item label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 65px;
+    padding: 10px;
+    font-size: 20px;
+    border: 2px solid #3b82f6;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.output-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.output-item {
+    background: white;
+    border: 1px solid #bfdbfe;
+    padding: 15px 22px;
+    border-radius: 10px;
+    min-width: 90px;
+}
+
+.output-item h4 {
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+
+.output-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+.table-section h3 {
+    text-align: center;
+    margin-bottom: 18px;
+    color: #1e3a8a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th {
+    background: #1e3a8a;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr.active {
+    background: #dcfce7;
+    color: #166534;
+    font-weight: bold;
+}
+
+button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 12px 35px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .main-frame {
+        padding: 18px;
+    }
+
+    .io-container {
+        grid-template-columns: 1fr;
+    }
+
+    th, td {
+        padding: 10px 5px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HALF ADDER SIMULATOR</h1>
+    <p>Interactive Digital Logic Circuit</p>
+</header>
+
+<div class="main-frame">
+
+    <h2 class="section-title">Half Adder Circuit</h2>
+
+    <!-- INPUT AND OUTPUT -->
+
+    <div class="io-container">
+
+        <div class="box">
+
+            <h3>INPUTS</h3>
+
+            <div class="input-group">
+
+                <div class="input-item">
+                    <label for="inputA">Input A</label>
+
+                    <select id="inputA">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                    </select>
+                </div>
+
+                <div class="input-item">
+                    <label for="inputB">Input B</label>
+
+                    <select id="inputB">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="box">
+
+            <h3>OUTPUTS</h3>
+
+            <div class="output-group">
+
+                <div class="output-item">
+                    <h4>SUM</h4>
+                    <div class="output-value" id="sum">0</div>
+                </div>
+
+                <div class="output-item">
+                    <h4>CARRY</h4>
+                    <div class="output-value" id="carry">0</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TRUTH TABLE -->
+
+    <div class="table-section">
+
+        <h3>TRUTH TABLE</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Input A</th>
+                    <th>Input B</th>
+                    <th>Sum</th>
+                    <th>Carry</th>
+                </tr>
+            </thead>
+
+            <tbody id="truthTable">
+
+                <tr data-a="0" data-b="0">
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                </tr>
+
+                <tr data-a="0" data-b="1">
+                    <td>0</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>0</td>
+                </tr>
+
+                <tr data-a="1" data-b="0">
+                    <td>1</td>
+                    <td>0</td>
+                    <td>1</td>
+                    <td>0</td>
+                </tr>
+
+                <tr data-a="1" data-b="1">
+                    <td>1</td>
+                    <td>1</td>
+                    <td>0</td>
+                    <td>1</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <button type="button" onclick="resetInputs()">RESET</button>
+
+</div>
+
+<footer>
+    Half Adder Simulator | Digital Fundamentals
+</footer>
+
+<script>
+
+// HALF ADDER INPUTS
+
+const inputA = document.getElementById("inputA");
+const inputB = document.getElementById("inputB");
+
+let currentSum = 0;
+let currentCarry = 0;
+
+
+// STACK IMPLEMENTATION USING ARRAY
+
+let stack = [];
+
+
+// PUSH OPERATION
+
+function pushStack(A, B, sum, carry) {
+
+    let result = {
+        A: A,
+        B: B,
+        Sum: sum,
+        Carry: carry
+    };
+
+    // Add calculation result to stack
+    stack.push(result);
+
+}
+
+
+// POP OPERATION
+
+function popStack() {
+
+    if (stack.length === 0) {
+        return null;
+    }
+
+    // Remove the last inserted element
+    return stack.pop();
+
+}
+
+
+// PEEK OPERATION
+
+function peekStack() {
+
+    if (stack.length === 0) {
+        return null;
+    }
+
+    // Access the top element
+    return stack[stack.length - 1];
+
+}
+
+
+// CLEAR STACK OPERATION
+
+function clearStack() {
+
+    stack = [];
+
+}
+
+
+// HALF ADDER CALCULATION
+
+function calculate() {
+
+    let A = Number(inputA.value);
+    let B = Number(inputB.value);
+
+    // XOR operation for Sum
+    currentSum = A ^ B;
+
+    // AND operation for Carry
+    currentCarry = A & B;
+
+    // Display outputs
+    document.getElementById("sum").textContent = currentSum;
+
+    document.getElementById("carry").textContent = currentCarry;
+
+
+    // Highlight matching truth table row
+
+    document.querySelectorAll("#truthTable tr").forEach(row => {
+
+        row.classList.remove("active");
+
+        if (
+            Number(row.dataset.a) === A &&
+            Number(row.dataset.b) === B
+        ) {
+
+            row.classList.add("active");
+
+        }
+
+    });
+
+
+    // Store current result in Stack
+    pushStack(A, B, currentSum, currentCarry);
+
+}
+
+
+// INPUT CHANGE EVENTS
+
+inputA.addEventListener("change", calculate);
+inputB.addEventListener("change", calculate);
+
+
+// RESET INPUTS AND STACK
+
+function resetInputs() {
+
+    inputA.value = "0";
+    inputB.value = "0";
+
+    // Clear previous stack records
+    clearStack();
+
+    // Calculate default values
+    calculate();
+
+}
+
+
+// INITIAL CALCULATION
+
+calculate();
+
+</script>
+
+</body>
+</html>
+```
